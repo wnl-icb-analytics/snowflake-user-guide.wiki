@@ -68,7 +68,7 @@ Use meaningful names for objects. The object name should consist of a series of 
 
 | **Order** | **Element**     | **Description**                                                                                     | **Examples**                          | **Required**              |
 |-----------|------------------|-----------------------------------------------------------------------------------------------------|---------------------------------------|---------------------------|
-| 1         | Object Type       | Prefix for object type (not required for tables)                                                    | `VW`, `SP`, `FN`                      | ❌ Only where objects have the same name but different types.         | 
+| 1         | Object Type       | Prefix for object type (not required for tables)                                                    | `VW`, `SP`, `FN`                      | ❌ Should be avoided - rare exception only where objects have the same name but different types.         | 
 | 2         | Category          |  Specific categories                                                             | `LOOKUP`, `REGISTER`, `PROCESSING`    | ✅ Where applicable        |
 | 3         | Care Setting      | Name/abbreviation of the care setting                                                               | `ACUTE`, `COMM`, `MH`, `PC`           | ✅ Where applicable        |
 | 4         | Data Source       | Name/abbreviation of the data source or component                                                   | `SUS`, `SLAM`, `ECDS`, `SUS_OP`       | ✅ Where applicable        |
