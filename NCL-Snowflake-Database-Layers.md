@@ -128,6 +128,46 @@ Designed for external partner organisations such as local authority teams.
 6. **Production Reporting**: Promote to REPORTING after review
 7. **Publishing**: Create appropriate views in PUBLISHED_REPORTING variants
 
+## Example Scenario: Cervical Cancer Screening Report
+
+This simplified example illustrates how data flows through the layers when building a cervical screening coverage report. In practice, the actual tables and transformations are more complex:
+
+### DATA_LAKE
+- `DATA_LAKE.GP_DATA.OBSERVATION` - 1:1 view of raw clinical observations (includes screening tests)
+- `DATA_LAKE.GP_DATA.PERSON` - 1:1 view of patient records
+
+### MODELLING
+Building blocks for analysis:
+- `MODELLING.SCREENING.CERVICAL_SCREENING_EVENTS` - Filters OBSERVATION table for cervical screening codes
+- `MODELLING.SCREENING.ELIGIBLE_WOMEN` - Women aged 25-64 from PERSON table, classified by screening interval:
+  - 25-49 years: 3-year recall
+  - 50-64 years: 5-year recall
+- `MODELLING.SCREENING.SCREENING_HISTORY` - Historical view tracking screening events over time
+
+### REPORTING
+Analytics-ready datasets:
+- `REPORTING.SCREENING.CERVICAL_SCREENING_STATUS` - Current screening status for each eligible woman:
+  - Last screening date
+  - Next due date
+  - Coverage metrics by GP practice
+  - Time series for tracking coverage trends
+- `REPORTING.SCREENING.PRACTICE_PERFORMANCE` - Practice-level metrics with benchmarking
+
+### PUBLISHED_REPORTING__SECONDARY_USE
+PowerBI-ready views:
+- `PUBLISHED_REPORTING__SECONDARY_USE.SCREENING.CERVICAL_COVERAGE_DASHBOARD` - Renamed columns for clarity:
+  - "LAST_SCREEN_DT" → "Last Screening Date"
+  - "PCT_COVERAGE" → "Coverage %"
+  - Practice-level aggregations for dashboard filters
+
+**Note:** This is a simplified example. Real implementations involve:
+- More complex table structures and joins
+- Additional data quality checks and transformations
+- Multiple source systems beyond GP data
+- Detailed business rules for eligibility and exclusions
+
+Historical tracking can exist at multiple layers - MODELLING for building screening histories, REPORTING for time-series analytics.
+
 ## Best Practices
 
 - Always start development in DEV__ variants (except DATA_LAKE)
