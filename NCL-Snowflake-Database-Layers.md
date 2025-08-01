@@ -1,6 +1,6 @@
 ### 🛠️ DRAFT
 
-# NCL Snowflake 4 Database Architecture
+# NCL Snowflake 4 Database Layers
 
 ## Quick Summary
 
