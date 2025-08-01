@@ -6,11 +6,11 @@
 
 | Database | Purpose | DEV Variant | PowerBI Access |
 |----------|---------|-------------|----------------|
-| **DATA_LAKE** | Raw data access via 1:1 views | None | ❌ No |
-| **MODELLING** | Initial transformations and filters | DEV__MODELLING | ❌ No |
-| **REPORTING** | Analytics-ready datasets | DEV__REPORTING | ❌ No |
-| **PUBLISHED_REPORTING__SECONDARY_USE** | Outward-facing objects for visualisation tools | DEV__PUBLISHED_REPORTING__SECONDARY_USE | ✅ Yes |
-| **PUBLISHED_REPORTING__DIRECT_CARE** | Outward-facing objects for direct care dashboards | DEV__PUBLISHED_REPORTING__DIRECT_CARE | ✅ Yes |
+| **DATA_LAKE** | Raw data access via 1:1 views | ❌ No | ❌ No |
+| **MODELLING** | Initial transformations and filters | ✅ Yes | ❌ No |
+| **REPORTING** | Analytics-ready datasets | ✅ Yes | ❌ No |
+| **PUBLISHED_REPORTING__SECONDARY_USE** | Outward-facing objects for visualisation tools | ✅ Yes | ✅ Yes |
+| **PUBLISHED_REPORTING__DIRECT_CARE** | Outward-facing objects for direct care dashboards | ✅ Yes | ✅ Yes |
 
 **Note:** Double underscores (`__`) denote database variants (e.g., DEV__MODELLING, PUBLISHED_REPORTING__SECONDARY_USE)
 
