@@ -1,6 +1,6 @@
 ### 🛠️ DRAFT
 
-# NCL Snowflake 4 Database Layers
+# NCL Snowflake Database Layers
 
 ## Quick Summary
 
@@ -149,9 +149,12 @@ Analytics-ready datasets:
 - `REPORTING.SCREENING.CERVICAL_SCREENING_STATUS` - Current screening status for each eligible woman:
   - Last screening date
   - Next due date
-  - Coverage metrics by GP practice
-  - Time series for tracking coverage trends
-- `REPORTING.SCREENING.PRACTICE_PERFORMANCE` - Practice-level metrics with benchmarking
+  - Screening history
+  - Eligibility status
+- `REPORTING.SCREENING.PRACTICE_PERFORMANCE` - Aggregated practice-level metrics:
+  - Coverage percentages
+  - Benchmarking against NCL average
+  - Time series trends
 
 ### PUBLISHED_REPORTING__SECONDARY_USE
 PowerBI-ready views:
