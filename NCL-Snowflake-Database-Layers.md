@@ -139,14 +139,14 @@ This simplified example illustrates how data flows through the layers when build
 ### MODELLING
 Building blocks for analysis:
 - `MODELLING.SCREENING.CERVICAL_SCREENING_EVENTS` - Filters OBSERVATION table for cervical screening codes
-- `MODELLING.SCREENING.ELIGIBLE_WOMEN` - Women aged 25-64 from PERSON table, classified by screening interval:
+- `MODELLING.SCREENING.ELIGIBLE_POPULATION` - People aged 25-64 from PERSON table, classified by screening interval:
   - 25-49 years: 3-year recall
   - 50-64 years: 5-year recall
 - `MODELLING.SCREENING.SCREENING_HISTORY` - Historical view tracking screening events over time
 
 ### REPORTING
 Analytics-ready datasets:
-- `REPORTING.SCREENING.CERVICAL_SCREENING_STATUS` - Current screening status for each eligible woman:
+- `REPORTING.SCREENING.CERVICAL_SCREENING_STATUS` - Current screening status for each eligible person:
   - Last screening date
   - Next due date
   - Screening history
