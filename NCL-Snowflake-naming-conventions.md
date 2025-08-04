@@ -59,6 +59,10 @@ We hope this helps you understand our approach and supports your own Snowflake p
 > Use `SK_` prefix only for National/NECS/ISL datasets if required.
 
 ---
+Rules for field names apply to the MODELLING and REPORTING databases. For other databases:
+* **DATA_LAKE**: Field names should reflect the source data field names where possible, doing so allows for easier data quality checks when ingesting data and allows for an unaltered version of the data to exist in Snowflake at all times. Field names can be transformed to adhere to the naming convention rules when moving the data from DATA_LAKE to MODELLING/DEV__MODELLING.
+* **PUBLISHED_**: The purpose of the PUBLISHED_ databases is to give Power BI access to REPORTING databases. Since no further processing or transformation should occur in Snowflake once data reaches PUBLISHED_, it is permissible to use more front-end friendly names here when moving data from REPORTING/DEV_REPORTING to PUBLISHED_ to remove the need for transforming data in Power BI or other reporting platforms. 
+---
 
 ## Object Naming Convention (Structure)
 
