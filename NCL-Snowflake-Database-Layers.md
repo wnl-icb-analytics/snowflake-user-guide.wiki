@@ -29,7 +29,7 @@ The NCL Snowflake environment is organised into four database layers, each servi
 The DATA_LAKE serves as the central repository for all raw data, including both external source views and locally maintained datasets.
 
 **Key Features:**
-- Contains 1:1 views that reference source data from "Data Store" databases
+- Contains 1:1 views that reference source data from "Data Store" databases. Note the exceptions to this are ServicesDataLocal and Dictionary which appear as separate databases.
 - Houses locally maintained datasets ingested by the Data Management team [TODO: update with how these are denoted]
 - ANALYST and ENGINEER roles only see DATA_LAKE views (not source data) to maintain a clean Snowsight UI
 - **No DEV variant** - DATA_LAKE is the only database without a DEV__ counterpart
