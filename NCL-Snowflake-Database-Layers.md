@@ -88,7 +88,7 @@ The final consumption layer with two distinct variants based on data use:
 - Logic in this layer should not introduce new concepts or business logic.
 - Limited transformations are permitted:
   - Column renaming for visualisation tools (e.g., "PCT_NAME" → "Primary Care Trust")
-  - Simple WHERE clauses (e.g., filtering to a specific period or organisation or indicators etc.)
+  - Simple WHERE clauses (e.g., filtering to a specific period or organisation or indicator etc.)
   - Basic aggregations or PIVOTs (e.g., to provide cuts of the data ready for specific charts or pages) 
 - Provides consumption-ready views of predefined data.
 
