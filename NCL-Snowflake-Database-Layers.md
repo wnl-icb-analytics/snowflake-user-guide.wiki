@@ -102,7 +102,7 @@ The final consumption layer with two distinct variants based on data use:
 **Note:** Step 1 (data ingestion) is handled by the Data Management team, including ingestion of locally maintained datasets and creation of 1:1 views from external sources. Most analysts will start from step 2 onwards using the ANALYST role.
 
 1. **Raw Data Access**: Data Management team handles source data ingestion into DATA_LAKE (1:1 views and locally maintained datasets)
-2. **Initial Transformation**: Create transformations in DEV__MODELLING, then promote to MODELLING
+2. **Initial Transformation**: Create transformations in DEV__MODELLING
 3. **Peer Review**: Review code and logic before promotion (required for complex changes)
 4. **Promotion to MODELLING**: Move approved objects to production MODELLING database
 5. **Analytics Development**: Build analytics-ready objects in DEV__REPORTING
