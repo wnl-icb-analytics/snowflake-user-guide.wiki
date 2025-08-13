@@ -16,7 +16,7 @@
 
 **Development/promotion workflow:** DATA_LAKE → DEV__MODELLING → MODELLING → DEV__REPORTING → REPORTING → PUBLISHED_REPORTING
 
-**Data flow:** DATA_LAKE → MODELLING → REPORTING → PUBLISHED_REPORTING (data always flows through production databases)
+**Production Data flow:** DATA_LAKE → MODELLING → REPORTING → PUBLISHED_REPORTING
 
 ## Overview
 
