@@ -44,7 +44,7 @@ The initial data transformation stage where raw data begins its journey toward a
 - Reshape and restructure data
 - Categorise and classify data
 - Link multiple data sources together
-- Apply modular business logic and transformations (e.g., creating reusable age bands, standardizing date formats, mapping to reference data)
+- Apply modular business logic and transformations (e.g., creating reusable age bands, standardising date formats, mapping to reference data)
 - **Not for final business definitions or metrics** (these belong in REPORTING)
 
 **Key Concepts:**
@@ -84,11 +84,13 @@ The final consumption layer with two distinct variants based on data use:
 - Dynamic access controls in place for GP data based on consent preferences
 
 **Structure:**
-- Objects in PUBLISHED_REPORTING are typically 1:1 views pointing to tables in REPORTING
+- Objects in PUBLISHED_REPORTING are typically views or tables derived from objects in REPORTING
+- Logic in this layer should not introduce new concepts or business logic.
 - Limited transformations are permitted:
   - Column renaming for visualisation tools (e.g., "PCT_NAME" → "Primary Care Trust")
-  - Time-relevant WHERE clauses (e.g., filtering to last 5 years for performance)
-- Provides a curated, governed view of analytics-ready data
+  - Simple WHERE clauses (e.g., filtering to last 5 years or to specific organisations)
+  - Basic aggregations or PIVOTs (e.g., to provide cuts of the data ready for specific charts or pages) 
+- Provides consumption-ready views of predefined data.
 
 **External Tool Access:**
 - **Development/Testing:** Users can connect with personal accounts to any database layer for dashboard development and user feedback
