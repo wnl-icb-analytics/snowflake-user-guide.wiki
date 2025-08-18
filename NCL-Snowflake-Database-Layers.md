@@ -158,15 +158,22 @@ This example demonstrates the power of separation of concerns - each table has a
 
 ## Example 2: Waiting Lists
 
+In this commissioning example, we show how the process for creating a powerBI dashboard on waiting list coordination varies in the old and new infrastructure. In both examples a blue box indicates a powerBI view or table created by 1 .sql script.
+
+### In the new infrastructure
+The basic cleaning tasks and validation, and core filtering tasks are divided into stages in the modelling layer. Each step represents a view, this is to enable automated testing and fast debugging when something goes wrong. These clean view is then used to create a series of trusted, easy-to-use person-level measures that can be used in multiple projects across the team by people who are less familiar with the data. Each final product runs of a bespoke schemas in published reporting.
 
 ```mermaid
 flowchart LR
-   id1 --> id2 
+   id1 --> id11 
    id3 --> id4 & id5 & id6
    id4 & id6 & id5 --> id7
    id7 --> id8
-   id6 --> id10
-   id4 --> id9 
+   id6 --> id13
+   id13 --> id10
+   id4 --> id12 
+   id12 --> id9 
+   
 
    subgraph Data Lake
    id1[(Raw WLMDS)]
@@ -174,24 +181,50 @@ flowchart LR
 
    subgraph Modelling
    id2 --> id3
-   id2(Fix erroneous dates)
-   id3(Filter to current week)
+   id11 --> id2
+   id11(Standardised column names)
+   id2(Fixed erroneous dates)
+   id3(Filtered to current week)
    end
 
    subgraph Reporting
-   id4(Aggregate to total waiting lists per person)
-   id5(Aggregate to total waiting lists per person per provider)
-   id6(Aggregate to total number of providers used per person)
+   id4(Aggregated to total waiting lists per person)
+   id5(Aggregated to total waiting lists per person per provider)
+   id6(Aggregated to total number of providers used per person)
    end
 
    subgraph Published reporting
-   id7(Data set for reporting dashboard)
+   id7(Bespoke dataset for reporting dashboard)
+   id12(Bespoke dataset for RTT case finding)
+   id13(Bespoke dataset for C-LTCS case finding)
    end
    
    subgraph Products
-   id8(PowerBI RTT)
-   id9(RTT case finding)
-   id10(C-LTCS case finding)
+   id8(((PowerBI RTT)))
+   id9(((RTT case finding)))
+   id10(((C-LTCS case finding)))
+   end
+```
+
+### Old model
+
+Here one complex .sql pulls data from raw through to the specific project. If the .sql fails it is hard to know why, and no reusable products are made for other team members to use, all future work must be started from raw from scratch by a person that knows the data well.
+
+```mermaid
+flowchart LR
+   id1 --> id7 
+   id7 --> id8
+
+   subgraph Data Lake
+   id1[(Raw WLMDS)]
+   end
+
+   subgraph Published reporting
+   id7(Bespoke dataset for reporting dashboard)
+   end
+   
+   subgraph Products
+   id8(((PowerBI RTT)))
    end
 ```
 
