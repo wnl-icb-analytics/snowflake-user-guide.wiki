@@ -156,6 +156,45 @@ This example demonstrates the power of separation of concerns - each table has a
 **PUBLISHED_REPORTING__SECONDARY_USE**
 - `SCREENING.CERVICAL_DASHBOARD` - User-friendly column names for PowerBI
 
+## Example 2: Waiting Lists
+
+
+```mermaid
+flowchart LR
+   id1 --> id2 
+   id3 --> id4 & id5 & id6
+   id4 & id6 & id5 --> id7
+   id7 --> id8
+   id6 --> id10
+   id4 --> id9 
+
+   subgraph Data Lake
+   id1[(Raw WLMDS)]
+   end
+
+   subgraph Modelling
+   id2 --> id3
+   id2(Fix erroneous dates)
+   id3(Filter to current week)
+   end
+
+   subgraph Reporting
+   id4(Aggregate to total waiting lists per person)
+   id5(Aggregate to total waiting lists per person per provider)
+   id6(Aggregate to total number of providers used per person)
+   end
+
+   subgraph Published reporting
+   id7(Data set for reporting dashboard)
+   end
+   
+   subgraph Products
+   id8(PowerBI RTT)
+   id9(RTT case finding)
+   id10(C-LTCS case finding)
+   end
+```
+
 ### Why Separation Matters
 
 By giving each table one clear job, we create a system that's easy to understand and change:
