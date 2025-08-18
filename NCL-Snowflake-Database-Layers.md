@@ -99,10 +99,27 @@ The final consumption layer with two distinct variants based on data use:
 
 ## Development Workflow
 
+```mermaid
+flowchart LR
+    id1[(Data Lake)]
+   id2@{ shape: procs, label: "Modelling tables"} 
+   id3@{ shape: procs, label: "Reporting tables"} 
+   id4@{ shape: cyl, label: "Published Reporting table" }
+   id5(Reuse in other pipelines)
+   id6(intended product e.g., powerBI dashboard)
+
+id1 --> id2
+id2 --> id3
+id3 --> id4
+id3 --> id5
+id4 --> id6
+```
+
+
 **Note:** Step 1 (data ingestion) is handled by the Data Management team, including ingestion of locally maintained datasets and creation of 1:1 views from external sources. Most analysts will start from step 2 onwards using the ANALYST role.
 
 1. **Raw Data Access**: Data Management team handles source data ingestion into DATA_LAKE (1:1 views and locally maintained datasets)
-2. **Initial Transformation**: Create transformations in DEV__MODELLING
+2. **Initial Transformation**: Create a series of small transformations in DEV__MODELLING
 3. **Peer Review**: Review code and logic before promotion (required for complex changes)
 4. **Promotion to MODELLING**: Move approved objects to production MODELLING database
 5. **Analytics Development**: Build analytics-ready objects in DEV__REPORTING
