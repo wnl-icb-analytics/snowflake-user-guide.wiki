@@ -134,11 +134,13 @@ id4 --> id6
 
 **Important:** The development workflow above shows code promotion paths. Data always flows through the production databases (DATA_LAKE → MODELLING → REPORTING → PUBLISHED_REPORTING) regardless of where you develop.
 
-## Example: Cervical Cancer Screening Report
+## Examples
+
+### Example 1: Cervical Cancer Screening Report
 
 This example demonstrates the power of separation of concerns - each table has a single responsibility, making the data reusable and maintainable.
 
-### The Data Flow
+#### The Data Flow
 
 **DATA_LAKE**
 - `GP_DATA.OBSERVATION` - Raw clinical events
@@ -156,7 +158,7 @@ This example demonstrates the power of separation of concerns - each table has a
 **PUBLISHED_REPORTING__SECONDARY_USE**
 - `SCREENING.CERVICAL_DASHBOARD` - User-friendly column names for PowerBI
 
-### Why Separation Matters
+#### Why Separation Matters
 
 By giving each table one clear job, we create a system that's easy to understand and change:
 - **Clarity**: Each table name tells you exactly what it contains - no surprises
@@ -165,11 +167,11 @@ By giving each table one clear job, we create a system that's easy to understand
 - **Easier debugging**: Numbers look wrong? Check the specific table - it only does one thing
 - **New requirements**: Need to track a new screening outcome? The PCD_REFSET already has the codes clustered - just update your filter
 
-## Example 2: Waiting Lists
+### Example 2: Waiting Lists
 
 In this commissioning example, we show how the process for creating a powerBI dashboard on waiting list coordination varies in the old and new infrastructure. In both examples a blue box indicates a powerBI view or table created by 1 .sql script. Both processes contain the same data manipulations but structured differently (in one or many .sql files).
 
-### In the new infrastructure
+#### In the new infrastructure
 The basic cleaning tasks and validation, and core filtering tasks are divided into stages in the modelling layer. Each step represents a view, this is to enable automated testing and fast debugging when something goes wrong. These clean view is then used to create a series of trusted, easy-to-use person-level measures that can be used in multiple projects across the team by people who are less familiar with the data. Each final product runs off a bespoke table(s) in a designated schema in published reporting.
 
 ```mermaid
@@ -193,7 +195,7 @@ flowchart LR
    id11 --> id2
    id11(Standardised column names)
    id2(Fixed erroneous dates)
-   id3(Filtered to current week)
+   id3(Filtered to current active waiting lists)
    end
 
    subgraph Reporting
@@ -215,7 +217,7 @@ flowchart LR
    end
 ```
 
-### In the old way of working
+#### In the old way of working
 
 Here one complex .sql pulls data from raw through to the specific project. If the .sql fails it is hard to know why, and no reusable products are made for other team members to use, all future work must be started from raw from scratch by a person that knows the data well. When multiple people make multiple products there is no requirement for definitions of metrics to be consistent across products.
 
@@ -243,9 +245,12 @@ inset example here
 ## Benefits in Practice
 
 With this modular approach:
-- **Multiple teams** can build different reports from the same building blocks
+- **Multiple teams** can build different reports from the same building blocks, saving time and ensuring one version of the truth across the ICB
 - **Changes propagate** - update eligibility criteria once, all downstream reports stay consistent  
 - **New use cases** are quick - the hard work of identifying screening events and calculating status is already done
+- **Points of failure** can be quickly identified and resolved
+- **Quality testing** can be automated saving time and increasing reliability
+- **Clear and easy to read** code - makes reviewing other peoples work and handover quick and simple
 
 ## Best Practices
 
