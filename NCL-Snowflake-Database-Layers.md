@@ -101,12 +101,12 @@ The final consumption layer with two distinct variants based on data use:
 
 ```mermaid
 flowchart LR
-    id1[(Data Lake)]
-   id2@{ shape: procs, label: "Modelling tables"} 
+    id1[(Data Lake raw tables)]
+   id2@{ shape: procs, label: "Modelling views"} 
    id3@{ shape: procs, label: "Reporting tables"} 
-   id4@{ shape: cyl, label: "Published Reporting table" }
+   id4@{ shape: cyl, label: "Published Reporting tables" }
    id5(Reuse in other pipelines)
-   id6(intended product e.g., powerBI dashboard)
+   id6(Use in intended product e.g., powerBI dashboard)
 
 id1 --> id2
 id2 --> id3
@@ -245,7 +245,7 @@ inset example here
 ## Benefits in Practice
 
 With this modular approach:
-- **Multiple teams** can build different reports from the same building blocks, saving time and ensuring one version of the truth across the ICB
+- **Multiple teams** can build different reports from the same auto-refreshing building blocks, saving time and ensuring one version of the truth across the ICB
 - **Changes propagate** - update eligibility criteria once, all downstream reports stay consistent  
 - **New use cases** are quick - the hard work of identifying screening events and calculating status is already done
 - **Points of failure** can be quickly identified and resolved
