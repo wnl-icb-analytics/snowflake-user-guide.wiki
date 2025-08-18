@@ -167,10 +167,10 @@ By giving each table one clear job, we create a system that's easy to understand
 
 ## Example 2: Waiting Lists
 
-In this commissioning example, we show how the process for creating a powerBI dashboard on waiting list coordination varies in the old and new infrastructure. In both examples a blue box indicates a powerBI view or table created by 1 .sql script. Both processes contain the same data manipulations, structured differently (in one or many .sql files).
+In this commissioning example, we show how the process for creating a powerBI dashboard on waiting list coordination varies in the old and new infrastructure. In both examples a blue box indicates a powerBI view or table created by 1 .sql script. Both processes contain the same data manipulations but structured differently (in one or many .sql files).
 
 ### In the new infrastructure
-The basic cleaning tasks and validation, and core filtering tasks are divided into stages in the modelling layer. Each step represents a view, this is to enable automated testing and fast debugging when something goes wrong. These clean view is then used to create a series of trusted, easy-to-use person-level measures that can be used in multiple projects across the team by people who are less familiar with the data. Each final product runs of a bespoke schemas in published reporting.
+The basic cleaning tasks and validation, and core filtering tasks are divided into stages in the modelling layer. Each step represents a view, this is to enable automated testing and fast debugging when something goes wrong. These clean view is then used to create a series of trusted, easy-to-use person-level measures that can be used in multiple projects across the team by people who are less familiar with the data. Each final product runs off a bespoke table(s) in a designated schema in published reporting.
 
 ```mermaid
 flowchart LR
