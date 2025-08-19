@@ -33,6 +33,7 @@ The DATA_LAKE serves as the central repository for all raw data, including both 
 - Houses locally maintained datasets ingested by the Data Management team [TODO: update with how these are denoted]
 - ANALYST and ENGINEER roles do not see "Data_Store_*" Objects to maintain a clean Snowsight UI
 - **No DEV variant** - DATA_LAKE is the only database without a DEV__ counterpart
+- Uses source field names and formats (ie does not have to use standard naming conventions)
 - CONTROL schema contains automated procedures that update views nightly
 
 ### 2. MODELLING & DEV__MODELLING
