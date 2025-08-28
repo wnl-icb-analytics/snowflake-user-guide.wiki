@@ -22,7 +22,7 @@ CREATE OR REPLACE TASK MODELLING.MAIN_DATA.TASK_ERS_REFERRALS
     CALL MODELLING.MAIN_DATA.CREATE_ERS_REFERRALS();
 ```
 
-Once executed, this task will be visible in the Snowflake UI under MODELLING.MAIN_DATA in the Tasks section.
+Once executed, this task will be visible in the Snowflake UI under the schema specified in the CREATE statement in the Tasks subsection.
  
 <img width="756" height="663" alt="image" src="https://github.com/user-attachments/assets/340d2ac5-fbf2-49f7-b42f-b5a3ec9317d2" />
  
