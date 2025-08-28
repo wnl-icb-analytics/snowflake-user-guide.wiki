@@ -26,7 +26,7 @@ Once executed, this task will be visible in the Snowflake UI under the schema sp
  
 <img width="756" height="663" alt="image" src="https://github.com/user-attachments/assets/340d2ac5-fbf2-49f7-b42f-b5a3ec9317d2" />
  
-The task will be created in a "suspend" state where the task executes but will not execute. If the task was created by an ANALYST or ENGINEER role, the TASK_ADMIN role is required to "resume" the task and make it active. Resuming a task can be done in the Snowflake UI by opening the task in the Database Explorer.
+The task will be created in a "suspend" state where the task exists but will not execute. If the task was created by an ANALYST or ENGINEER role, the TASK_ADMIN role is required to "resume" the task and make it active. Resuming a task can be done in the Snowflake UI by opening the task in the Database Explorer.
 
 <img width="1255" height="419" alt="image" src="https://github.com/user-attachments/assets/05438ba2-6024-4bd0-a329-3b0de8f4011d" />
 
