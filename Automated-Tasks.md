@@ -28,7 +28,7 @@ Once executed, this task will be visible in the Snowflake UI under the schema sp
  
 The task will be created in a "suspend" state where the task exists but will not execute. If the task was created by an ANALYST or ENGINEER role, the TASK_ADMIN role is required to "resume" the task and make it active. Resuming a task can be done in the Snowflake UI by opening the task in the Database Explorer.
 
-<img width="1255" height="419" alt="image" src="https://github.com/user-attachments/assets/05438ba2-6024-4bd0-a329-3b0de8f4011d" />
+<img width="1000" height="330" alt="image" src="https://github.com/user-attachments/assets/05438ba2-6024-4bd0-a329-3b0de8f4011d" />
 
 ## Role Permission Matrix
-<img width="1250" height="250" alt="image" src="https://github.com/user-attachments/assets/3163f2cb-62ca-4a13-bd2e-0566eaa31a09" />
+<img width="1000" height="200" alt="image" src="https://github.com/user-attachments/assets/3163f2cb-62ca-4a13-bd2e-0566eaa31a09" />
