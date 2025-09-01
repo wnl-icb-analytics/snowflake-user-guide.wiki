@@ -102,7 +102,7 @@ The final consumption layer with two distinct variants based on data use:
 - Provides consumption-ready views of predefined data.
 
 **Naming Conventions:**
-- For reporting layers which feed migrated reports which have not been refactored to follow our new ways of working (eg breaking down the code into its constituent parts), use the MIGRATED_REPORTS schema and use the name of the report with any suffix as required, for example:
+- For reporting layers which feed **migrated reports which have not been refactored** to follow our new ways of working (eg breaking down the code into its constituent parts), use the MIGRATED_REPORTS schema and use the name of the report with any suffix as required, for example:
 
 PUBLISHED_REPORTING__SECONDARY_USE / MIGRATED_REPORTS / AE_DASHBOARD_ACTIVITY
 
@@ -110,13 +110,13 @@ PUBLISHED_REPORTING__SECONDARY_USE / MIGRATED_REPORTS / AE_DASHBOARD_POPULATION
 
 - For new work and objects which adhere to the new ways of working:
 
-If this is a routine report/dashboard, create a new schema with the name of the report and write any reporting layer objects to this schema, for example:
+If this is a **routine report/dashboard**, create a new schema with the name of the report and write any reporting layer objects to this schema, for example:
 
 PUBLISHED_REPORTING__SECONDARY_USE / REFERRALS_DASHBOARD / REFERRALS_DASHBOARD_REFERRALS
 
 PUBLISHED_REPORTING__SECONDARY_USE / REFERRALS_DASHBOARD / REFERRALS_DASHBOARD_A_AND_G
 
-For project and ad hoc work, use the PUBLIC [CHECK THIS IS SAFE!] schema, and use the ID from the project log to save any work, for example:
+For **project and ad hoc work**, use the PUBLIC [CHECK THIS IS SAFE!] schema, and use the ID from the project log to save any work, for example:
 
 PUBLISHED_REPORTING__SECONDARY_USE / PUBLIC / 234_MENTAL_HEALTH_BED_MODEL
 
