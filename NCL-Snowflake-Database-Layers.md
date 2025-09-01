@@ -6,7 +6,8 @@
 
 | Database Layer | Purpose | DEV Variant | PowerBI Production |
 |----------------|---------|-------------|--------------------|
-| **DATA_LAKE** | Raw data repository for external source views and locally maintained datasets | ❌ No | ❌ No |
+| **DATA_LAKE** | Raw data repository for external source views - OneLondon-provided data | ❌ No | ❌ No |
+| **DATA_LAKE__NCL** | Raw data repository for locally maintained datasets | ❌ No | ❌ No |
 | **MODELLING** | Initial transformations and filters | ✅ Yes | ❌ No |
 | **REPORTING** | Analytics-ready datasets | ✅ Yes | ❌ No |
 | **PUBLISHED_REPORTING__SECONDARY_USE** | Standard reporting layer for most use cases (default) | ✅ Yes | ✅ Yes |
