@@ -27,17 +27,23 @@ The NCL Snowflake environment is organised into four database layers, each servi
 
 ### 1. DATA_LAKE
 
-The DATA_LAKE serves as the central repository for all raw data, including both external source views and locally maintained datasets.
+The DATA_LAKE serves as the central repository for raw data, managed by OneLondon.
 
 **Key Features:**
 - Contains 1:1 views that reference source data from "Data_Store_*" databases. Note the exceptions to this are ServicesDataLocal and Dictionary which appear as separate databases.
-- Houses locally maintained datasets ingested by the Data Management team [TODO: update with how these are denoted]
 - ANALYST and ENGINEER roles do not see "Data_Store_*" Objects to maintain a clean Snowsight UI
-- **No DEV variant** - DATA_LAKE is the only database without a DEV__ counterpart
+- **No DEV variant** - DATA_LAKE and DATA_LAKE__NCL are the only databases without a DEV__ counterpart
 - Uses source field names and formats (ie does not have to use standard naming conventions)
 - CONTROL schema contains automated procedures that update views nightly
 
-### 2. MODELLING & DEV__MODELLING
+### 2. DATA_LAKE__NCL
+
+DATA_LAKE__NCL serves as the repository for raw data maintained by the NCL team.
+**Key Features:**
+- There are two schemas [ADD NAMES] which separate locally-maintained data which has been curated and is managed by the Data Management team [SCHEMA X] and locally-maintained data which can be added and maintained by those using the ANALYST role [SCHEMA Y]. Over time, it is expected that the data ingestion pipelines will be reviewed and re-developed for all local ingestions and data flows under SCHEMA Y will be phased out.
+- **No DEV variant** - DATA_LAKE and DATA_LAKE__NCL are the only databases without a DEV__ counterpart
+
+### 3. MODELLING & DEV__MODELLING
 
 The initial data transformation stage where raw data begins its journey toward analytics-ready datasets.
 
@@ -55,7 +61,7 @@ The initial data transformation stage where raw data begins its journey toward a
 - Develop in DEV__MODELLING first, then promote to MODELLING after [peer review](https://github.com/ncl-icb-analytics/snowflake-user-guide/wiki/Peer-Review-Process)
 - Direct development in MODELLING should be limited to minor fixes or urgent patches
 
-### 3. REPORTING & DEV__REPORTING
+### 4. REPORTING & DEV__REPORTING
 
 The analytics-ready layer containing cleaned, transformed datasets with well-defined measures.
 
@@ -70,7 +76,7 @@ The analytics-ready layer containing cleaned, transformed datasets with well-def
 - Test thoroughly before promotion
 - Promote to REPORTING after [peer review](https://github.com/ncl-icb-analytics/snowflake-user-guide/wiki/Peer-Review-Process)
 
-### 4. PUBLISHED_REPORTING
+### 5. PUBLISHED_REPORTING
 
 The final consumption layer with two distinct variants based on data use:
 
