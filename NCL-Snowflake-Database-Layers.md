@@ -41,7 +41,7 @@ The DATA_LAKE serves as the central repository for raw data, managed by OneLondo
 DATA_LAKE__NCL serves as the repository for raw data maintained by the NCL team.
 
 **Key Features:**
-- There are two schemas [ADD NAMES] which separate locally-maintained data which has been curated and is managed by the Data Management team [SCHEMA X] and locally-maintained data which can be added and maintained by those using the ANALYST role [SCHEMA Y]. Over time, it is expected that the data ingestion pipelines will be reviewed and re-developed for all local ingestions and data flows under SCHEMA Y will be phased out.
+- There are two schemas [DATA_MANAGEMENT and ANALYST_MANAGED] which separate locally-maintained data which has been curated and is managed by the Data Management team [DATA_MANAGEMENT] and locally-maintained data which can be added and maintained by those using the ANALYST role [ANALYST_MANAGED]. Over time, it is expected that the data ingestion pipelines will be reviewed and re-developed for all local ingestions and data flows under ANALYST_MANAGED will be phased out.
 - **No DEV variant** - DATA_LAKE and DATA_LAKE__NCL are the only databases without a DEV__ counterpart
 
 ### 3. MODELLING & DEV__MODELLING
