@@ -13,5 +13,5 @@ Reference, or lookup data is defined here as data which is static, or updates in
 * Please use the description field in reference tables to describe the purpose and use of the table. These descriptions are the source of documentation, and should not be repeated on the wiki.
 
 ## Ownership and review
-* Unless otherwise stated, NCL managed reference tables are maintained by the data management team
+* Unless otherwise stated, NCL managed reference tables are maintained by the data management team. The data management team will prune tables which are duplicated, and are responsible for informing analyst users of changes.
 * Reference tables are periodically reviewed by the Reporting Standards Group, making changes and deciding on conventions such as what the local short name for providers should be.
