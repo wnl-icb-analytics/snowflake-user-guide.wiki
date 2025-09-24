@@ -77,9 +77,19 @@ The analytics-ready layer containing cleaned, transformed datasets with well-def
 - Test thoroughly before promotion
 - Promote to REPORTING after [peer review](https://github.com/ncl-icb-analytics/snowflake-user-guide/wiki/Peer-Review-Process)
 
+
+For reporting tables which feed **migrated reports which have not been refactored** to follow our new ways of working (eg breaking down the code into its constituent parts), use the MIGRATED_REPORTS schema and use the name of the report with any suffix as required, for example:
+
+REPORTING / MIGRATED_REPORTS / AE_DASHBOARD_ACTIVITY
+
+REPORTING / MIGRATED_REPORTS / AE_DASHBOARD_POPULATION
+
+Note you will still need to create reporting objects (views or otherwise) in PUBLISHED_REPORTING... for your final outputs for migrated reports.
+
+
 ### 5. PUBLISHED_REPORTING
 
-The final consumption layer with two distinct variants based on data use:
+The final consumption layer with two distinct variants based on data use.
 
 **PUBLISHED_REPORTING__SECONDARY_USE**
 - **Definition:** The default for most analytics work - any use case that isn't direct patient care
@@ -102,13 +112,7 @@ The final consumption layer with two distinct variants based on data use:
 - Provides consumption-ready views of predefined data.
 
 **Naming Conventions:**
-- For reporting layers which feed **migrated reports which have not been refactored** to follow our new ways of working (eg breaking down the code into its constituent parts), use the MIGRATED_REPORTS schema and use the name of the report with any suffix as required, for example:
-
-PUBLISHED_REPORTING__SECONDARY_USE / MIGRATED_REPORTS / AE_DASHBOARD_ACTIVITY
-
-PUBLISHED_REPORTING__SECONDARY_USE / MIGRATED_REPORTS / AE_DASHBOARD_POPULATION
-
-- For new work and objects which adhere to the new ways of working:
+For new work and migrated objects which adhere to the new ways of working:
 
 If this is a **routine report/dashboard**, create a new schema with the name of the report and write any reporting layer objects to this schema, for example:
 
@@ -120,7 +124,7 @@ For **project and ad hoc work**, use the PUBLIC schema, and use the "ID" + the I
 
 PUBLISHED_REPORTING__SECONDARY_USE / PUBLIC / ID234_MENTAL_HEALTH_BED_MODEL
 
-
+**All reporting outputs which leave the team (dashboards, reports, project work, ad hocs etc) need to be linked to an object in one of the PUBLISHED_REPORTING schema.**
 
 **External Tool Access:**
 - **Development/Testing:** Users can connect with personal accounts to any database layer for dashboard development and user feedback
