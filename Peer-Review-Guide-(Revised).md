@@ -18,10 +18,7 @@ If in doubt, please review.
 * **Decision:** Approved / Approved with minor comments / Changes requested.
 * **Record:** reviewer, date, decision, brief notes. Keep the record with the code.
 
-### Where to Record Evidence (Choose One):
-* At the top of the script as a header comment.
-* In a simple “Review Log” page in the wiki or SharePoint beside the script link.
-* In a small text note saved next to the script in the shared folder.
+Record the evidence at the top of the script as a header comment.
 
 ### Minimal Note
 `Peer review: <Author> / <Reviewer> / <YYYY-MM-DD>`
