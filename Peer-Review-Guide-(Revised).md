@@ -36,7 +36,7 @@ A brief but structured approach is encouraged:
 * **Efficiency:** Are there any performance issues or unnecessary complexity?
 * **Security & Governance:** Are data access, storage, and schema usage appropriate?
 
-Please confirm the following and note what you tested.
+In practice, please confirm the following and note what you tested.
 
 ### Does it do the right thing?
 * Run the script as the author described. Do the numbers look sensible for a normal period.
