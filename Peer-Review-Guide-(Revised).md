@@ -16,9 +16,7 @@ If in doubt, please review.
 * **Author:** prepares a short summary and run steps.
 * **Reviewer:** another analyst familiar with the topic. Not a co-author.
 * **Decision:** Approved / Approved with minor comments / Changes requested.
-* **Record:** reviewer, date, decision, brief notes. Keep the record with the code.
-
-Record the evidence at the top of the script as a header comment.
+* **Record:** reviewer, date, decision, brief notes. Keep a record of the evidence at the top of the script as a header comment.
 
 ### Minimal Note
 `Peer review: <Author> / <Reviewer> / <YYYY-MM-DD>`
