@@ -73,3 +73,6 @@ Please confirm the following and note what you tested.
 * High-impact work, for example business cases, external publications, or modelling that informs major decisions.
 * Complex pipelines with multiple dependencies or unusual methods.
 * Use the extended QA checklist and obtain formal sign-off.
+
+### Source
+[Best Practice and Impact - Peer Review](https://best-practice-and-impact.github.io/qa-of-code-guidance/peer_review.html)
