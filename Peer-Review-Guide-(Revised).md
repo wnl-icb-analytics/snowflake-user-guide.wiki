@@ -27,7 +27,15 @@ If in doubt, please review.
 
 `Notes: <what you tested and any follow-ups>`
 
-## What to Check
+## How to Review
+A brief but structured approach is encouraged:
+
+* **Functionality:** Does the code do what it claims to do?
+* **Clarity:** Is it understandable? Are comments and naming conventions followed?
+* **Reproducibility:** Can someone else run it successfully?
+* **Efficiency:** Are there any performance issues or unnecessary complexity?
+* **Security & Governance:** Are data access, storage, and schema usage appropriate?
+
 Please confirm the following and note what you tested.
 
 ### Does it do the right thing?
