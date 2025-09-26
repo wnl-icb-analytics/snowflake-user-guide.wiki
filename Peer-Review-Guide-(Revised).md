@@ -8,13 +8,13 @@ Use this guide whenever Snowflake code feeds a stakeholder-facing output, includ
 
 ## When to Review
 * Any script that creates or changes a stakeholder-facing output (views, tables, extracts, scheduled jobs).
-* Any change that alters logic, structure, or results.
+* Any change that alters logic, structure, performance, or results.
 
 If in doubt, please review.
 
 ## Roles & Evidence
-* **Author:** prepares summary and run steps.
-* **Reviewer:** another analyst familiar with Snowflake and the domain. Not a co-author.
+* **Author:** prepares a short summary and run steps.
+* **Reviewer:** another analyst familiar with the topic. Not a co-author.
 * **Decision:** Approved / Approved with minor comments / Changes requested.
 * **Record:** reviewer, date, decision, brief notes. Keep the record with the code.
 
@@ -33,28 +33,28 @@ Record the evidence at the top of the script as a header comment.
 Please confirm the following and note what you tested.
 
 ### Does it do the right thing?
-* Run the script as the author described. Do the numbers look sensible for a normal period?
-* Check one edge case (for example current month, null values, or a small provider).
-* Reconcile one key number to a trusted source (for example last week’s validated figure).
+* Run the script as the author described. Do the numbers look sensible for a normal period.
+* Check one edge case, for example current month, null values, or a small provider.
+* Reconcile one key number to a trusted source, for example last week’s validated figure.
 
 ### Are the joins and filters safe?
-* Joins use the correct keys and do not create unexpected duplicates.
+* Joins use the correct keys and do not create unexpected duplicates. Compare row counts before and after joins if unsure.
 * Filters and date rules match the stated definition. Check that status flags and reporting periods are correct.
 
 ### Is naming and placement correct?
 * Tables, views, and columns use the team’s naming style where it exists, and are readable.
-* Objects live in the correct database and schema (for example raw, curated, presentation).
+* Objects live in the correct database and schema, for example raw, curated, presentation.
 * Stakeholder-facing outputs are presented through a reporting view where possible.
 
 ### Can someone else run it?
-* The script includes clear run steps (role, warehouse, database, schema, parameters if any).
-* Access is least-privilege. No unnecessary exposure of person-level data.
-* Runtime is reasonable for how often it will run. There is no obvious heavy `SELECT *` on very wide tables.
+* The script includes clear run steps (role, warehouse, database, schema, and any parameters).
+* Access is least-privilege. No unnecessary exposure of person-level data or free-text fields with potential identifiers.
+* Runtime is reasonable for how often it will run. Avoid unnecessary `SELECT *` on very wide tables.
 
-### If it will run regularly (only when relevant)
-* Expected schedule, warehouse size, and runtime are noted.
-* Simple rollback is possible (for example keep the previous view).
-* A basic check exists (for example row count or KPI threshold) to catch obvious failures.
+### If it will run regularly
+* Expected schedule, warehouse size, and typical runtime are noted.
+* A simple rollback is possible, for example keep the previous view for 30 days.
+* A basic health check exists, for example row count or KPI threshold to catch obvious failures.
 
 ## How to review in 10–20 minutes
 * Read the author’s summary and run steps.
@@ -65,7 +65,13 @@ Please confirm the following and note what you tested.
 * Record the decision and what you tested.
 
 ## Common issues to watch for
-* Joining to reference tables without restricting to the current record where appropriate.
+* Joining to a reference table without restricting to the current record where appropriate.
 * Filtering on labels rather than stable codes.
 * Reporting month logic that drops part of the current period by mistake.
-* Timestamp vs date handling that shifts counts.
+* Timestamp versus date handling that shifts counts.
+* Quiet row duplication after many-to-many joins.
+
+## When to escalate to the full QA process
+* High-impact work, for example business cases, external publications, or modelling that informs major decisions.
+* Complex pipelines with multiple dependencies or unusual methods.
+* Use the extended QA checklist and obtain formal sign-off.
