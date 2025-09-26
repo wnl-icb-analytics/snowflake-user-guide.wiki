@@ -57,11 +57,6 @@ In practice, please confirm the following and note what you tested.
 * Access is least-privilege. No unnecessary exposure of person-level data or free-text fields with potential identifiers.
 * Runtime is reasonable for how often it will run. Avoid unnecessary `SELECT *` on very wide tables.
 
-### If it will run regularly
-* Expected schedule, warehouse size, and typical runtime are noted.
-* A simple rollback is possible, for example keep the previous view for 30 days.
-* A basic health check exists, for example row count or KPI threshold to catch obvious failures.
-
 ## How to review in 10–20 minutes
 * Read the author’s summary and run steps.
 * Run the script exactly as written.
