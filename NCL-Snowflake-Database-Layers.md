@@ -46,7 +46,7 @@ DATA_LAKE__NCL serves as the repository for raw data maintained by the NCL team.
 
 ### 3. MODELLING & DEV__MODELLING
 
-**Please note that the use of the DEV environments are encouraged but not mandatory.**
+**Please note that the use of the DEV environments is encouraged but not mandatory.**
 
 
 The initial data transformation stage where raw data begins its journey toward analytics-ready datasets.
