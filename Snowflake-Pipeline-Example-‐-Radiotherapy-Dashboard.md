@@ -1,4 +1,3 @@
-# Snowflake Pipeline Example - Cancer Radiotherapy
 This demonstrates the pipeline used to build the pipeline for the [Cancer Radiotherapy Dashboard](https://app.powerbi.com/groups/7cc050dc-acac-4ac6-b8bd-5e917f711ba0/reports/c1e8301d-2078-46c9-9128-74d2ce378f14/812b4750e54fe2260143?ctid=2f7a9b80-2e65-4ed6-9851-2f727effb3a1&experience=power-bi). 
 
 This pipeline uses raw data from ISL feeds and transforms it using best practice before creating the dedicated dashboard outputs. Albeit optional, this pipeline uses both the DEV (DEV__MODELLING and DEV__REPORTING) and PROD (MODELLING and REPORTING) databases.
