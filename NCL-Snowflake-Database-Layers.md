@@ -125,9 +125,9 @@ PUBLISHED_REPORTING__SECONDARY_USE / REFERRALS_DASHBOARD / REFERRALS_DASHBOARD_R
 
 PUBLISHED_REPORTING__SECONDARY_USE / REFERRALS_DASHBOARD / REFERRALS_DASHBOARD_A_AND_G
 
-For **project and ad hoc work**, use the PUBLIC schema, and use the "ID" + the ID number from the project log to save any work, for example:
+For **project and ad hoc work**, use the AD_HOC schema, and use the "ID" + the ID number from the project log to save any work, for example:
 
-PUBLISHED_REPORTING__SECONDARY_USE / PUBLIC / ID234_MENTAL_HEALTH_BED_MODEL
+PUBLISHED_REPORTING__SECONDARY_USE / AD_HOC / ID234_MENTAL_HEALTH_BED_MODEL
 
 **All reporting outputs which leave the team (dashboards, reports, project work, ad hocs etc) need to be linked to an object in one of the PUBLISHED_REPORTING schema.**
 
